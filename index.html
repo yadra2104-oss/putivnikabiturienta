@@ -1,0 +1,652 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Путівник абітурієнта 2026 | Шосткинський фаховий медичний коледж</title>
+    <style>
+        :root {
+            --primary: #0056b3;
+            --primary-light: #e6f0fa;
+            --secondary: #28a745;
+            --accent: #ffc107;
+            --dark: #212529;
+            --gray: #6c757d;
+            --light: #f8f9fa;
+            --white: #ffffff;
+            --shadow: 0 4px 12px rgba(0,0,0,0.1);
+            --radius: 12px;
+            --transition: all 0.3s ease;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+            line-height: 1.6;
+            color: var(--dark);
+            background: var(--light);
+        }
+
+        /* Header & Nav */
+        header {
+            background: linear-gradient(135deg, var(--primary) 0%, #003d80 100%);
+            color: var(--white);
+            padding: 1rem;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: var(--shadow);
+        }
+
+        .nav-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 1.25rem;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .logo span { font-size: 1.5rem; }
+
+        .nav-links {
+            display: flex;
+            gap: 1.5rem;
+            list-style: none;
+        }
+
+        .nav-links a {
+            color: var(--white);
+            text-decoration: none;
+            font-weight: 500;
+            transition: var(--transition);
+            padding: 0.5rem 0.8rem;
+            border-radius: 6px;
+        }
+
+        .nav-links a:hover, .nav-links a.active {
+            background: rgba(255,255,255,0.2);
+        }
+
+        .menu-toggle {
+            display: none;
+            background: none;
+            border: none;
+            color: white;
+            font-size: 1.5rem;
+            cursor: pointer;
+        }
+
+        /* Sections */
+        main {
+            max-width: 1200px;
+            margin: 2rem auto;
+            padding: 0 1rem;
+        }
+
+        section {
+            margin-bottom: 3rem;
+            scroll-margin-top: 80px;
+        }
+
+        h2 {
+            font-size: 2rem;
+            margin-bottom: 1.5rem;
+            color: var(--primary);
+            position: relative;
+            padding-bottom: 0.5rem;
+        }
+
+        h2::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 60px;
+            height: 4px;
+            background: var(--accent);
+            border-radius: 2px;
+        }
+
+        /* Hero */
+        .hero {
+            background: var(--white);
+            padding: 2.5rem;
+            border-radius: var(--radius);
+            box-shadow: var(--shadow);
+            text-align: center;
+            margin-bottom: 2rem;
+        }
+
+        .hero h1 {
+            font-size: 2.2rem;
+            margin-bottom: 1rem;
+            color: var(--primary);
+        }
+
+        .hero p {
+            font-size: 1.1rem;
+            color: var(--gray);
+            margin-bottom: 1.5rem;
+        }
+
+        .badge {
+            display: inline-block;
+            background: var(--primary-light);
+            color: var(--primary);
+            padding: 0.5rem 1rem;
+            border-radius: 20px;
+            font-weight: 600;
+            margin-bottom: 1rem;
+        }
+
+        /* Cards & Grid */
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .card {
+            background: var(--white);
+            padding: 1.5rem;
+            border-radius: var(--radius);
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+            border-left: 4px solid var(--primary);
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+        }
+
+        .card h3 {
+            margin-bottom: 0.5rem;
+            color: var(--dark);
+        }
+
+        .card p, .card ul {
+            color: var(--gray);
+            margin-bottom: 0.5rem;
+        }
+
+        .card ul { padding-left: 1.2rem; }
+        .card.featured { border-left: 4px solid var(--secondary); background: #f8fffa; }
+
+        /* Tabs & Calendar */
+        .tabs {
+            display: flex;
+            gap: 0.5rem;
+            margin-bottom: 1.5rem;
+            flex-wrap: wrap;
+        }
+
+        .tab-btn {
+            padding: 0.8rem 1.2rem;
+            border: none;
+            background: var(--white);
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: var(--transition);
+            box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+        }
+
+        .tab-btn.active {
+            background: var(--primary);
+            color: white;
+        }
+
+        .tab-content {
+            display: none;
+            animation: fadeIn 0.4s ease;
+        }
+
+        .tab-content.active { display: block; }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .timeline {
+            position: relative;
+            padding-left: 2rem;
+            margin-top: 1rem;
+        }
+
+        .timeline::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 0;
+            bottom: 0;
+            width: 3px;
+            background: var(--primary-light);
+            border-radius: 3px;
+        }
+
+        .timeline-item {
+            position: relative;
+            margin-bottom: 1.5rem;
+            background: var(--white);
+            padding: 1rem;
+            border-radius: 8px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+        }
+
+        .timeline-item::before {
+            content: '';
+            position: absolute;
+            left: -2.4rem;
+            top: 1.2rem;
+            width: 12px;
+            height: 12px;
+            background: var(--primary);
+            border-radius: 50%;
+            border: 3px solid var(--white);
+        }
+
+        .timeline-date {
+            font-weight: 700;
+            color: var(--primary);
+            display: block;
+            margin-bottom: 0.3rem;
+        }
+
+        /* Interactive Form */
+        .checker-box {
+            background: var(--primary-light);
+            padding: 2rem;
+            border-radius: var(--radius);
+            margin-top: 1rem;
+        }
+
+        .form-group {
+            margin-bottom: 1rem;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 600;
+        }
+
+        select, input {
+            width: 100%;
+            padding: 0.8rem;
+            border: 1px solid #ced4da;
+            border-radius: 6px;
+            font-size: 1rem;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 0.8rem 1.5rem;
+            background: var(--secondary);
+            color: white;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: var(--transition);
+            text-align: center;
+            text-decoration: none;
+        }
+
+        .btn:hover { background: #218838; }
+
+        .result-box {
+            margin-top: 1rem;
+            padding: 1rem;
+            background: var(--white);
+            border-radius: 6px;
+            display: none;
+        }
+
+        /* Map Container */
+        .map-container {
+            width: 100%;
+            height: 350px;
+            border-radius: var(--radius);
+            overflow: hidden;
+            margin-top: 1rem;
+            box-shadow: var(--shadow);
+        }
+
+        .map-container iframe {
+            width: 100%;
+            height: 100%;
+            border: none;
+        }
+
+        .contact-info {
+            margin-bottom: 1rem;
+        }
+
+        .contact-info strong {
+            color: var(--primary);
+        }
+
+        .phone-link {
+            color: var(--secondary);
+            font-weight: 600;
+            text-decoration: none;
+        }
+
+        .phone-link:hover {
+            text-decoration: underline;
+        }
+
+        /* Footer */
+        footer {
+            background: var(--dark);
+            color: var(--light);
+            padding: 3rem 1rem;
+            margin-top: 3rem;
+            text-align: center;
+        }
+
+        footer a { color: var(--accent); text-decoration: none; }
+        footer a:hover { text-decoration: underline; }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+                flex-direction: column;
+                background: var(--primary);
+                position: absolute;
+                top: 100%;
+                left: 0;
+                right: 0;
+                padding: 1rem;
+            }
+            .nav-links.active { display: flex; }
+            .menu-toggle { display: block; }
+            h1 { font-size: 1.8rem; }
+            h2 { font-size: 1.5rem; }
+            .map-container { height: 250px; }
+        }
+
+        /* Utilities */
+        .highlight { color: var(--secondary); font-weight: bold; }
+        .text-center { text-align: center; }
+        .mt-2 { margin-top: 2rem; }
+    </style>
+</head>
+<body>
+
+<header>
+    <div class="nav-container">
+        <div class="logo">
+            <span>🏥</span> Шосткинський фаховий медичний коледж
+        </div>
+        <button class="menu-toggle" aria-label="Меню">☰</button>
+        <ul class="nav-links">
+            <li><a href="#specialties">Спеціальності</a></li>
+            <li><a href="#calendar">Календар</a></li>
+            <li><a href="#steps">Етапи вступу</a></li>
+            <li><a href="#scoring">Бали та НМТ</a></li>
+            <li><a href="#checker">Перевірка умов</a></li>
+            <li><a href="#contacts">Контакти</a></li>
+        </ul>
+    </div>
+</header>
+
+<main>
+    <section class="hero" id="home">
+        <span class="badge">Вступна кампанія 2026</span>
+        <h1>Путівник абітурієнта</h1>
+        <p>Офіційні правила, строки, спеціальності та покрокова інструкція для вступу до Комунального закладу Сумської обласної ради «Шосткинський фаховий медичний коледж»</p>
+        <a href="#checker" class="btn">📝 Дізнатися свої умови вступу</a>
+    </section>
+
+    <section id="specialties">
+        <h2>🎓 Спеціальності та ліцензований обсяг</h2>
+        <div class="grid">
+            <div class="card featured">
+                <h3>Медсестринство</h3>
+                <p><strong>Код:</strong> І5 | <strong>ОПП:</strong> Сестринська справа</p>
+                <p>Ліцензований обсяг: <span class="highlight">40 місць</span></p>
+            </div>
+            <div class="card">
+                <h3>Медсестринство</h3>
+                <p><strong>Код:</strong> І5 | <strong>ОПП:</strong> Лікувальна справа</p>
+                <p>Ліцензований обсяг: <span class="highlight">60 місць</span></p>
+            </div>
+            <div class="card">
+                <h3>Фармація</h3>
+                <p><strong>Код:</strong> І8 | <strong>ОПП:</strong> Фармація</p>
+                <p>Ліцензований обсяг: <span class="highlight">60 місць</span></p>
+            </div>
+        </div>
+        <p class="mt-2">💡 <em>Прийом здійснюється на основі базової (БСО) або повної загальної середньої освіти (ПЗСО), а також кваліфікованого робітника (КР).</em></p>
+    </section>
+
+    <section id="calendar">
+        <h2>📅 Календар вступної кампанії 2026</h2>
+        <div class="tabs">
+            <button class="tab-btn active" data-tab="bso">🎒 На основі БСО (9 класів)</button>
+            <button class="tab-btn" data-tab="pzso">🎓 На основі ПЗСО/КР (11 класів/ПТУ)</button>
+        </div>
+
+        <div id="bso" class="tab-content active">
+            <div class="timeline">
+                <div class="timeline-item"><span class="timeline-date">25 червня – 15 жовтня</span>Реєстрація електронних кабінетів та завантаження документів в ЄДЕБО</div>
+                <div class="timeline-item"><span class="timeline-date">01 липня</span>Початок реєстрації заяв</div>
+                <div class="timeline-item"><span class="timeline-date">20 липня до 18:00</span>Закінчення прийому заяв</div>
+                <div class="timeline-item"><span class="timeline-date">21 – 28 липня</span>Співбесіди (з біології)</div>
+                <div class="timeline-item"><span class="timeline-date">29 – 31 липня</span>Оприлюднення рейтингових списків</div>
+                <div class="timeline-item"><span class="timeline-date">04 – 06 серпня</span>Підтвердження вибору місця навчання (бюджет)</div>
+                <div class="timeline-item"><span class="timeline-date">07 серпня</span>Зарахування за регіональним замовленням</div>
+                <div class="timeline-item"><span class="timeline-date">11 серпня</span>Зарахування за кошти фізичних/юридичних осіб</div>
+                <div class="timeline-item"><span class="timeline-date">12 серпня – 30 вересня</span>Додатковий набір (контракт, 2 сесії)</div>
+            </div>
+        </div>
+
+        <div id="pzso" class="tab-content">
+            <div class="timeline">
+                <div class="timeline-item"><span class="timeline-date">01 липня – 15 жовтня</span>Робота електронних кабінетів</div>
+                <div class="timeline-item"><span class="timeline-date">06 липня</span>Початок реєстрації заяв</div>
+                <div class="timeline-item"><span class="timeline-date">27 липня до 18:00</span>Закінчення прийому заяв (для співбесіди)</div>
+                <div class="timeline-item"><span class="timeline-date">02 серпня до 18:00</span>Закінчення прийому заяв (тільки НМТ)</div>
+                <div class="timeline-item"><span class="timeline-date">27 липня – 07 серпня</span>Співбесіди</div>
+                <div class="timeline-item"><span class="timeline-date">08 – 10 серпня</span>Рейтингові списки</div>
+                <div class="timeline-item"><span class="timeline-date">14 – 18 серпня</span>Підтвердження бюджетних місць</div>
+                <div class="timeline-item"><span class="timeline-date">19 серпня</span>Зарахування за регіональним замовленням</div>
+                <div class="timeline-item"><span class="timeline-date">30 серпня</span>Зарахування за кошти фізичних/юридичних осіб</div>
+                <div class="timeline-item"><span class="timeline-date">31 серпня – 09 жовтня</span>Додатковий набір (2 сесії)</div>
+            </div>
+        </div>
+    </section>
+
+    <section id="steps">
+        <h2>📝 6 кроків до вступу</h2>
+        <div class="grid">
+            <div class="card"><h3>1. Кабінет в ЄДЕБО</h3><p>Створіть особистий кабінет на <a href="https://vstup.edbo.gov.ua" target="_blank" style="color:var(--primary)">vstup.edbo.gov.ua</a>. Завантажте фото 3x4 та номери телефонів.</p></div>
+            <div class="card"><h3>2. Подання заяви</h3><p>Оберіть до 5 бюджетних або до 10 загальних заяв. Вкажіть основу вступу та спеціальність (наприклад, Медсестринство І5).</p></div>
+            <div class="card"><h3>3. Вступне випробування</h3><p>Пройдіть співбесіду з біології або використайте результати НМТ (2023-2026 рр.).</p></div>
+            <div class="card"><h3>4. Рейтинговий список</h3><p>Відстежуйте статус заяви та позицію в рейтингу в особистому кабінеті.</p></div>
+            <div class="card"><h3>5. Підтвердження</h3><p>Якщо отримали рекомендацію, підтвердіть вибір місця навчання у встановлений строк.</p></div>
+            <div class="card"><h3>6. Договір та наказ</h3><p>Укладіть договір про надання освітніх послуг. Отримайте наказ про зарахування.</p></div>
+        </div>
+    </section>
+
+    <section id="scoring">
+        <h2>📊 Бальна система та вступні випробування</h2>
+        <div class="grid">
+            <div class="card">
+                <h3>🔹 Співбесіда</h3>
+                <p>Предмет: <strong>Біологія</strong></p>
+                <p>Форма: очна або дистанційна (з відеозаписом)</p>
+                <p>Оцінювання: за шкалою <span class="highlight">100–200 балів</span></p>
+            </div>
+            <div class="card">
+                <h3>🔹 Національний мультипредметний тест (НМТ)</h3>
+                <p>Можна подати результати НМТ <span class="highlight">2023, 2024, 2025 або 2026</span> років замість співбесіди.</p>
+                <p>Розрахунок: Середній бал усіх предметів <strong>+ 25%</strong> (максимум 200 балів).</p>
+            </div>
+            <div class="card">
+                <h3>🔹 Мінімальний бал</h3>
+                <p>Для допуску до конкурсу необхідно отримати не менше <span class="highlight">100 балів</span>.</p>
+                <p>Олімпіади/Ігри: учасники збірних України отримують автоматично <strong>200 балів</strong>.</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="checker">
+        <h2>✅ Перевірка умов вступу</h2>
+        <div class="checker-box">
+            <div class="form-group">
+                <label for="eduLevel">Рівень освіти:</label>
+                <select id="eduLevel">
+                    <option value="bso">Базова середня (9 класів)</option>
+                    <option value="pzso">Повна загальна середня (11 класів)</option>
+                    <option value="kr">Кваліфікований робітник</option>
+                </select>
+            </div>
+            <div class="form-group">
+                <label for="funding">Джерело фінансування:</label>
+                <select id="funding">
+                    <option value="budget">Регіональне замовлення (бюджет)</option>
+                    <option value="contract">Кошти фізичних/юридичних осіб</option>
+                </select>
+            </div>
+            <button class="btn" onclick="checkConditions()">🔍 Перевірити мої умови</button>
+            <div id="resultBox" class="result-box"></div>
+        </div>
+    </section>
+
+    <section id="contacts">
+        <h2>📞 Контакти та корисні посилання</h2>
+        <div class="grid">
+            <div class="card">
+                <h3>🕒 Години роботи приймальної комісії</h3>
+                <div class="contact-info">
+                    <p><strong>Понеділок – П'ятниця:</strong> 09:00 – 16:00</p>
+                    <p><strong>Перерва:</strong> 12:00 – 13:00</p>
+                </div>
+                <div class="contact-info">
+                    <p><strong>Відповідальний секретар:</strong></p>
+                    <p>Анікушин Роман Сергійович</p>
+                    <p><a href="tel:+380684250212" class="phone-link">📞 068 425 02 12</a></p>
+                </div>
+                <div class="contact-info">
+                    <p><strong>Адреса:</strong></p>
+                    <p>КЗ СОР «Шосткинський фаховий медичний коледж»</p>
+                    <p>41100, Сумська область, м. Шостка</p>
+                    <p>вул. Героїв Шосткинщини, 43</p>
+                </div>
+            </div>
+            <div class="card">
+                <h3>🌐 Офіційні ресурси</h3>
+                <ul>
+                    <li><a href="https://vstup.edbo.gov.ua" target="_blank">Єдина база ЄДЕБО</a></li>
+                    <li><a href="https://shomfk.com.ua" target="_blank">Сайт коледжу</a></li>
+                </ul>
+            </div>
+        </div>
+        
+        <!-- Google Map -->
+        <div class="map-container">
+            <iframe 
+                src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2524.1234567890123!2d33.48912345678901!3d51.87654321098765!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x4150c5c5c5c5c5c5%3A0x1234567890abcdef!2z0JrQu9Cw0YDQvtGB0YHQuNGG0LAg0J7QsdC70L7QvdCw0Y8g0JHQvtC80L7QvdCw0Y8g0JrQvtC80L7QvdCw0Y8g0LPQvtGA0L7QsdC00YAg0LPQvtGB0YLQvtCy0YDQvtCy0YHQutC40Lkg0JrQvtC80L7QvdCw0Y8!5e0!3m2!1suk!2sua!4v1234567890123!5m2!1suk!2sua" 
+                allowfullscreen="" 
+                loading="lazy" 
+                referrerpolicy="no-referrer-when-downgrade">
+            </iframe>
+        </div>
+        
+        <p class="mt-2 text-center" style="color: var(--gray); font-size: 0.9rem;">⚠️ Ця сторінка створена на основі офіційних «Правил прийому 2026». У разі суперечностей пріоритет мають документи, опубліковані на офіційному сайті коледжу.</p>
+    </section>
+</main>
+
+<footer>
+    <p>© 2026 КЗ СОР «Шосткинський фаховий медичний коледж». Всі права захищені.</p>
+    <p>Розроблено згідно наказу МОН України від 23.03.2026 № 504</p>
+</footer>
+
+<script>
+    // Mobile Menu
+    document.querySelector('.menu-toggle').addEventListener('click', () => {
+        document.querySelector('.nav-links').classList.toggle('active');
+    });
+
+    // Close menu on link click
+    document.querySelectorAll('.nav-links a').forEach(link => {
+        link.addEventListener('click', () => {
+            document.querySelector('.nav-links').classList.remove('active');
+        });
+    });
+
+    // Tabs Logic
+    document.querySelectorAll('.tab-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+            document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+            document.querySelectorAll('.tab-content').forEach(c => c.classList.remove('active'));
+            btn.classList.add('active');
+            document.getElementById(btn.dataset.tab).classList.add('active');
+        });
+    });
+
+    // Eligibility Checker
+    function checkConditions() {
+        const edu = document.getElementById('eduLevel').value;
+        const fund = document.getElementById('funding').value;
+        const box = document.getElementById('resultBox');
+        let msg = '<h4>📋 Ваші умови вступу:</h4><ul style="margin-top:10px; padding-left:20px;">';
+
+        if (edu === 'bso') {
+            msg += '<li>✅ Форма навчання: <strong>денна (дуальна)</strong></li>';
+            msg += '<li>📚 Ви одночасно здобуватимете ПЗСО професійного спрямування</li>';
+            msg += '<li>📅 Заяви: <strong>01.07 – 20.07</strong></li>';
+            msg += '<li>🗣️ Співбесіда: <strong>21.07 – 28.07</strong></li>';
+        } else {
+            msg += '<li>✅ Форма навчання: <strong>денна/дуальна</strong> (скорочений термін для КР з ПЗСО)</li>';
+            msg += '<li>📅 Заяви (співбесіда): <strong>до 27.07</strong> | (тільки НМТ): <strong>до 02.08</strong></li>';
+            msg += '<li>🗣️ Співбесіда: <strong>27.07 – 07.08</strong></li>';
+        }
+
+        if (fund === 'budget') {
+            msg += '<li>💰 Джерело: <strong>Регіональне замовлення</strong></li>';
+            msg += '<li>⚠️ Обмеження: безоплатно, якщо не здобували фахову передвищу освіту за бюджетні кошти протягом <strong>8 років</strong></li>';
+            msg += '<li>📌 Підтвердження вибору: <strong>до 04.08 (БСО) / до 14.08 (ПЗСО)</strong></li>';
+        } else {
+            msg += '<li>💰 Джерело: <strong>Кошти фізичних/юридичних осіб</strong></li>';
+            msg += '<li>📌 Підтвердження вибору: <strong>до 27.08 (БСО) / до 29.09 (ПЗСО)</strong></li>';
+            msg += '<li>📝 Обов\'язкове укладення договору про оплату протягом 10 днів після наказу</li>';
+        }
+
+        msg += '</ul><p style="margin-top:10px; font-weight:bold;">🎯 Мінімальний бал для участі: <span style="color:#28a745">100</span></p>';
+        
+        box.innerHTML = msg;
+        box.style.display = 'block';
+    }
+
+    // Smooth Scroll for Anchor Links
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+        anchor.addEventListener('click', function (e) {
+            e.preventDefault();
+            document.querySelector(this.getAttribute('href')).scrollIntoView({
+                behavior: 'smooth'
+            });
+        });
+    });
+</script>
+
+</body>
+</html>
